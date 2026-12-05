@@ -1,8 +1,8 @@
 # The Score iOS Spike
 
-This repository is an engineering spike for a walking companion that adapts one coherent, composer-authored score to movement. “The Score” is a working codename. The spike tests procedural arrangement, motion interpretation, background audio integration, and recovery behavior. Its scope is that engineering question: arranging one authored score around movement.
+This repository is an engineering spike for a walking companion that adapts one coherent, composer-authored score to movement. “The Score” is a working codename. The spike tests procedural arrangement, motion interpretation, background audio integration, and recovery behavior.
 
-The repository can be edited in any text editor. `ScoreCore`, `ScoreAudioEngine`, and the `ScoreLab` command-line target are organized as a Swift package. The thin SwiftUI and Core Motion integration lives under `iOS/` and is added to an iOS app target after Xcode is installed.
+`ScoreCore`, `ScoreAudioEngine`, and the `ScoreLab` command-line target are organized as a Swift package. The thin SwiftUI and Core Motion integration lives under `iOS/` and is added to an iOS app target after Xcode is installed.
 
 ## Repository map
 
@@ -14,7 +14,7 @@ The repository can be edited in any text editor. `ScoreCore`, `ScoreAudioEngine`
 - `Sources/ScoreAudioEngine/Resources/EngineeringScore` contains the engineering score fixture and manifest.
 - `Docs` contains architecture, Xcode integration, toolchain status, and verification guidance.
 
-The included audio is disposable engineering material. It exists to expose scheduling, phase, transition, and loading faults. Judge the finished musical experience by the launch score, which comes later.
+The included audio is disposable engineering material. It exists to expose scheduling, phase, transition, and loading faults.
 
 ## Current verification boundary
 
@@ -22,11 +22,11 @@ All 17 production Swift files compile in Swift 6 mode against the installed macO
 
 The 52 authored Swift Testing cases are written and run once a full Xcode install supplies a matching Swift Testing module. Five portable iOS shell files pass a macOS-compatible type check against the built package modules; checks against an iPhoneOS SDK come with Xcode. Offline audio execution and runtime transport checks are pending a host with the Core Audio scheduled-sound-player component. Simulator work, signing, and iPhone runs are also pending. See [the handoff report](Docs/HANDOFF_REPORT.md) and [toolchain status](Docs/TOOLCHAIN_STATUS.md) for the exact boundaries.
 
-Locked-screen reliability of Core Motion updates gets claimed once it passes the physical-device matrix in [Device testing](Docs/DEVICE_TEST_MATRIX.md).
+Locked-screen reliability of Core Motion updates still has to pass the physical-device matrix in [Device testing](Docs/DEVICE_TEST_MATRIX.md).
 
 ## Working in a text editor
 
-Edit the package and shell in any text editor. Parser checks and the explicit macOS 15.4 SDK workaround are documented in [Verification](Docs/VERIFICATION.md). iPhone runtime proof comes from running on an iPhone; parser success and a macOS package build cover the earlier tiers.
+Edit the package and shell in any text editor. Parser checks and the explicit macOS 15.4 SDK workaround are documented in [Verification](Docs/VERIFICATION.md). Only an iPhone run proves iPhone runtime behavior.
 
 After installing a matching full Xcode release, select its developer directory, compile and test the package, then create the iOS 17 app target using [Xcode integration](Docs/XCODE_INTEGRATION.md).
 
